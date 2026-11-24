@@ -1,0 +1,13 @@
+{
+  "name": "hollow-knight-web",
+  "version": "1.0.0",
+  "description": "Wiki interactiva de Hollow Knight",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "tunnel": "npx localtunnel --port 3000"
+  },
+  "dependencies": {
+    "express": "^4.19.2"
+  }
+}
