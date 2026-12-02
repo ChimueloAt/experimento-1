@@ -1604,6 +1604,38 @@ window.onload = () => {
             renderHUD();
             renderContent();
         };
-    </script>
+    <script>
+(function(){
+  const SECRETO=["Brújula Caprichosa","Canción de Larvas","Fuerza Frágil"];
+  const DESTINO="regalo-k7x2q/";
+  let paso=0;
+  function leer(el){
+    let esCarta=false;
+    while(el && el!==document.body){
+      const t=el.textContent||"";
+      if(t.length>=300) break;
+      const i=SECRETO.findIndex(n=>t.includes(n));
+      if(i>=0) return i;
+      if(/muesca/i.test(t)) esCarta=true;
+      el=el.parentElement;
+    }
+    return esCarta?-1:null;
+  }
+  document.addEventListener("click",function(e){
+    const i=leer(e.target);
+    if(i===null) return;
+    if(i===paso) paso++;
+    else paso=(i===0)?1:0;
+    if(paso===SECRETO.length){
+      paso=0;
+      const v=document.createElement("div");
+      v.style.cssText="position:fixed;inset:0;background:#000;opacity:0;transition:opacity 1.4s;z-index:99999;pointer-events:none";
+      document.body.appendChild(v);
+      requestAnimationFrame(()=>v.style.opacity="1");
+      setTimeout(()=>{location.href=DESTINO},1500);
+    }
+  },true);
+})();
+</script>
 </body>
 </html>
