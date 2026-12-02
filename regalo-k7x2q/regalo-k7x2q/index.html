@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Feliz cumpleaños</title>
+<style>
+:root{--bg:#fff7f3;--fg:#3b2a33;--muted:#8a6f7b;--card:#ffffff;--accent:#e8517e;--accent2:#ffb36b;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1b1218;--fg:#f6e8ee;--muted:#b99aa9;--card:#2a1b24;--accent:#ff7aa2;--accent2:#ffc58a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1b1218;--fg:#f6e8ee;--muted:#b99aa9;--card:#2a1b24;--accent:#ff7aa2;--accent2:#ffc58a;color-scheme:dark}
+html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:Georgia,"Times New Roman",serif;overflow-x:hidden}
+canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:50}
+section{min-height:70vh;padding:64px 20px;max-width:960px;margin:auto}
+.hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
+background:radial-gradient(circle at 50% 30%,color-mix(in srgb,var(--accent) 22%,transparent),transparent 60%)}
+h1{font-size:clamp(2.4rem,9vw,5rem);margin:.2em 0;background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+h2{text-align:center;font-size:clamp(1.6rem,5vw,2.4rem);margin:0 0 32px}
+.sub{color:var(--muted);font-size:1.15rem;min-height:1.6em}
+button{font:inherit;background:var(--accent);color:#fff;border:0;border-radius:999px;padding:14px 28px;font-size:1.05rem;cursor:pointer;margin-top:28px;transition:transform .2s}
+button:hover{transform:scale(1.06)}
+.hint{text-align:center;color:var(--muted);font-size:.9rem;margin-top:18px}
+.grid{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+.photo{--r:.75;position:relative;flex:calc(var(--r)*100) 1 calc(var(--r)*290px);max-width:calc(var(--r)*380px);border-radius:14px;overflow:hidden;box-shadow:0 6px 20px rgba(0,0,0,.15);cursor:pointer}
+.photo img{display:block;width:100%;height:auto}
+.photo p{position:absolute;left:0;right:0;bottom:0;margin:0;padding:28px 12px 10px;color:#fff;font-style:italic;font-size:.95rem;background:linear-gradient(transparent,rgba(0,0,0,.6))}
+.photo.rv{transition:opacity .8s,transform .4s}
+.photo.rv.on:hover{transform:scale(1.03)}
+.photo img{transition:transform .8s,filter .8s}
+.photo:not(.open) img{transform:scale(1.12);filter:blur(8px)}
+.photo.open{cursor:zoom-in}
+#recuerdos{display:none}
+#recuerdos.show{display:block;animation:fadeUp .9s}
+@keyframes fadeUp{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
+.gift{position:absolute;inset:0;z-index:2;display:flex;align-items:center;justify-content:center;background:radial-gradient(rgba(255,255,255,.28) 2px,transparent 2.5px) 0 0/22px 22px,linear-gradient(135deg,var(--accent),var(--accent2));transition:transform .8s cubic-bezier(.5,-.4,.7,1.2),opacity .6s .15s}
+.gift::before,.gift::after{content:"";position:absolute;background:#fff3dd;box-shadow:inset 0 0 0 1px #e6d2b0}
+.gift::before{top:0;bottom:0;left:calc(50% - 13px);width:26px}
+.gift::after{left:0;right:0;top:calc(50% - 13px);height:26px}
+.bow{width:36%;max-width:110px;position:relative;z-index:1;filter:drop-shadow(0 2px 3px rgba(0,0,0,.25))}
+.photo.open .gift{transform:translateY(-35%) scale(1.3) rotate(-8deg);opacity:0;pointer-events:none}
+.lb{position:fixed;inset:0;z-index:100;display:none;overflow:auto;padding:16px;background:rgba(0,0,0,.88)}
+.lb.on{display:flex}
+.lb img{flex:none;margin:auto;max-width:100%;max-height:100%;border-radius:10px;cursor:zoom-in}
+.lb img.z{max-width:none;max-height:none;width:220%;cursor:zoom-out}
+.lbx{position:fixed;top:calc(env(safe-area-inset-top,0px) + 12px);right:14px;margin:0;padding:8px 14px;font-size:1.1rem;background:rgba(255,255,255,.22);z-index:2}
+@media (max-width:560px){.grid{gap:8px}.photo{flex-basis:calc(var(--r)*150px)}}
+.tl{border-left:3px solid var(--accent);margin-left:12px;padding-left:24px}
+.tl div{margin-bottom:32px;position:relative;line-height:1.7}
+.tl div::before{content:"";position:absolute;left:-33px;top:6px;width:14px;height:14px;border-radius:50%;background:var(--accent2);border:3px solid var(--bg)}
+.tl b{color:var(--accent)}
+.rv{opacity:0;transform:translateY(30px);transition:all .8s}
+.rv.on{opacity:1;transform:none}
+.btns{display:flex;justify-content:center;align-items:center;flex-wrap:wrap}
+#mem{max-width:0;padding:14px 0;margin-left:0;opacity:0;overflow:hidden;white-space:nowrap;pointer-events:none;transition:all .6s ease}
+#mem.show{max-width:240px;padding:14px 28px;margin-left:14px;opacity:1;pointer-events:auto}
+</style>
+</head>
+<body>
+<canvas id="fx"></canvas>
+<div class="lb" id="lb" onclick="closeLb(event)"><img id="lbimg" alt=""><button class="lbx" onclick="closeLb(event)" aria-label="Cerrar">✕</button></div>
+
+<section class="hero">
+  <div class="sub">Hoy es un día especial…</div>
+  <h1 id="title">¡Feliz cumpleaños!</h1>
+  <div class="sub" id="typed"></div>
+  <div class="btns">
+    <button onclick="touchMe()">🎉 Tócame</button>
+    <button id="mem" onclick="goMemories()">📸 Recuerdos</button>
+  </div>
+</section>
+
+<section id="recuerdos">
+  <h2 class="rv">Nuestros momentos</h2>
+  <div class="grid" id="grid"></div>
+  <p class="hint">Toca cada regalo para abrirlo 🎁</p>
+</section>
+
+<section>
+  <h2 class="rv">Nuestra historia</h2>
+  <div class="tl">
+    <div class="rv"><b>El día que nos conocimos</b><br>Todo comenzó el primer día de clases en segundo básico, yo era el niño nuevo que no conocía a nadie, había terminado el primer recreo, y porque sí me di vuelta y le pregunté a un niño random que estaba atrás mío si en el próximo recreo quería jugar, qué curioso el futuro que pasé con ese niño (aunque digas que dijiste que sí por pena).</div>
+    <div class="rv"><b>Algunas anécdotas de niños</b><br>¿Recuerdas cuando jugábamos Beyblade en los recreos y llegábamos casi cada día con una pista o un Beyblade distinto? O también están las veces que jugábamos Yu-Gi-Oh y nos inventábamos cualquier regla porque ninguno sabía leer inglés, cuando jugábamos con autos Hot Wheels en una rampa en el colegio.</div>
+    <div class="rv"><b>Un momento que no olvido</b><br>Uno de los tantos momentos que nunca voy a olvidar es cuando falleció mi tata, ese día cada tanto iba al baño a llorar, pero en la tarde llegó el GOAT: Joaquín Madrid y su familia. Esa tarde jugamos en la calle y en todo lo que quedó de día fui feliz.</div>
+    <div class="rv"><b>Algunas anécdotas de grande</b><br>Recuerdo cuando jugábamos Minecraft o Fortnite en la pandemia y le pegábamos un vicio terrible, luego cuando volvimos a la normalidad y teníamos que volver a clases, yo falté el primer día porque pensaba que no iba a pasar nada… Pasó mucho. Ese día que falté, conociste al Tomás y por defecto conocimos a la Lucy. De ahí en adelante todo solo fue risas y anécdotas: reírnos cuando el Tomás le pegaba a la pared cuando se enojaba por una nota, la remontada épica que logramos con la Lucy cuando tú nos explicaste matemática y desde entonces quedaste como “profe Joaco”, la toma del colegio, el exilio del Tomás (xd), el origen del LJM Studios, invadir todos los viernes tu casa en cuarto medio para ir al preu y finalmente los últimos días de clases en el colegio. Suman 10 años hasta cuarto medio. Ahora queda la U y seguir sumando más años, hermano.</div>
+    <div class="rv"><b>Hoy</b><br>Ni idea de qué será de acá a 5, 15 o 20 años, pero quiero que sepas hermano, que yo voy a estar para joder y no te vas a deshacer de mí, y si un día lo intentas, voy a aparecer con fuerza y secuestraré al Yulian.</div>
+  </div>
+</section>
+
+<script>
+// ====== PERSONALIZA AQUÍ ======
+const NAME = "Joaco";
+const MESSAGE = "Hice esta página solo para ti, " + NAME + " ✨";
+const CAPTIONS = ["Recuerdo 1","Recuerdo 2","Recuerdo 3","Recuerdo 4","Recuerdo 5","Recuerdo 6","Recuerdo 7","Recuerdo 8"];
+// Para fotos fijas: reemplaza el placeholder por <img src="foto1.jpg"> en la función de abajo
+// ==============================
+document.getElementById("title").textContent = "¡Feliz cumpleaños, " + NAME + "!";
+
+// Texto que se escribe solo
+(function(){const el=document.getElementById("typed");let i=0;
+ (function t(){el.textContent=MESSAGE.slice(0,i++);if(i<=MESSAGE.length)setTimeout(t,60)})()})();
+
+const RATIOS=[1.333, 0.562, 0.564, 0.915, 0.75, 1.333, 0.562, 0.562];
+const PHOTOS=["fotos/01.jpg","fotos/02.jpg","fotos/03.jpg","fotos/04.jpg","fotos/05.jpg","fotos/06.jpg","fotos/07.jpg","fotos/08.jpg"];
+const BOW='<svg class="bow" viewBox="0 0 60 40" aria-hidden="true"><path d="M30 28C6 38 2 8 22 10C29 11 30 20 30 28Z" fill="#fff3dd" stroke="#e6d2b0" stroke-width="1.5"/><path d="M30 28C54 38 58 8 38 10C31 11 30 20 30 28Z" fill="#fff3dd" stroke="#e6d2b0" stroke-width="1.5"/><path d="M27 30L18 39M33 30L42 39" stroke="#e6d2b0" stroke-width="4" stroke-linecap="round"/><circle cx="30" cy="27" r="5.5" fill="#fff8ec" stroke="#e6d2b0" stroke-width="1.5"/></svg>';
+// Galería
+const grid=document.getElementById("grid");
+CAPTIONS.forEach((c,i)=>{
+  const d=document.createElement("div");d.className="photo rv";
+  d.style.setProperty("--r",RATIOS[i]||.75);
+  d.innerHTML='<img alt="'+c+'" src="'+PHOTOS[i]+'"><p>'+c+'</p><div class="gift">'+BOW+'</div>';
+  d.onclick=()=>{if(!d.classList.contains("open"))d.classList.add("open");else zoom(PHOTOS[i],c)};
+  grid.appendChild(d);
+});
+
+// Aparecer al hacer scroll
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add("on")}),{threshold:.15});
+document.querySelectorAll(".rv").forEach(e=>io.observe(e));
+
+// Confeti
+const cv=document.getElementById("fx"),cx=cv.getContext("2d");let P=[];
+function size(){cv.width=innerWidth;cv.height=innerHeight}size();addEventListener("resize",size);
+const COL=["#e8517e","#ffb36b","#ffd93d","#6bcBff","#b28dff","#7be0a4"];
+function boom(small){const n=small?40:160;
+  for(let i=0;i<n;i++)P.push({x:innerWidth/2,y:small?innerHeight*.6:innerHeight*.45,
+   vx:(Math.random()-.5)*(small?8:16),vy:-Math.random()*(small?8:14)-2,
+   s:Math.random()*7+4,c:COL[i%COL.length],r:Math.random()*6,l:120+Math.random()*60});
+  if(!running)loop()}
+let running=false;
+function loop(){running=true;cx.clearRect(0,0,cv.width,cv.height);
+  P=P.filter(p=>p.l>0);
+  P.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.3;p.vx*=.99;p.r+=.2;p.l--;
+    cx.save();cx.translate(p.x,p.y);cx.rotate(p.r);cx.fillStyle=p.c;cx.globalAlpha=Math.min(1,p.l/40);
+    cx.fillRect(-p.s/2,-p.s/2,p.s,p.s*.6);cx.restore()});
+  if(P.length)requestAnimationFrame(loop);else{running=false;cx.clearRect(0,0,cv.width,cv.height)}}
+
+function touchMe(){boom();document.getElementById("mem").classList.add("show")}
+function goMemories(){const s=document.getElementById("recuerdos");s.classList.add("show");setTimeout(()=>s.scrollIntoView({behavior:"smooth"}),60)}
+
+const lb=document.getElementById("lb"),lbimg=document.getElementById("lbimg");
+function zoom(src,alt){lbimg.src=src;lbimg.alt=alt;lbimg.classList.remove("z");lb.scrollTo(0,0);lb.classList.add("on");document.body.style.overflow="hidden"}
+function closeLb(e){if(e&&e.target!==lb&&!e.target.classList.contains("lbx"))return;lb.classList.remove("on");document.body.style.overflow=""}
+lbimg.onclick=e=>{const r=lbimg.getBoundingClientRect(),fx=(e.clientX-r.left)/r.width,fy=(e.clientY-r.top)/r.height;
+  if(lbimg.classList.toggle("z")){lb.scrollLeft=lbimg.offsetLeft+fx*lbimg.offsetWidth-lb.clientWidth/2;lb.scrollTop=lbimg.offsetTop+fy*lbimg.offsetHeight-lb.clientHeight/2}else lb.scrollTo(0,0)};
+addEventListener("keydown",e=>{if(e.key==="Escape")closeLb()});
+
+setTimeout(()=>boom(true),600);
+</script>
+</body>
+</html>
