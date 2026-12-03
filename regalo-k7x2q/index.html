@@ -47,6 +47,10 @@ button:hover{transform:scale(1.06)}
 .lb img.z{max-width:none;max-height:none;width:220%;cursor:zoom-out}
 .lbx{position:fixed;top:calc(env(safe-area-inset-top,0px) + 12px);right:14px;margin:0;padding:8px 14px;font-size:1.1rem;background:rgba(255,255,255,.22);z-index:2}
 @media (max-width:560px){.grid{gap:8px}.photo{flex-basis:calc(var(--r)*150px)}}
+.letter{background:var(--card);border-radius:18px;padding:36px 28px;line-height:1.7;max-width:620px;margin:auto;box-shadow:0 8px 30px rgba(0,0,0,.12);text-align:center}
+.letter img{display:block;width:100%;max-width:440px;margin:0 auto 22px;border-radius:12px;cursor:zoom-in;box-shadow:0 4px 16px rgba(0,0,0,.2)}
+.letter p{margin:0;font-size:clamp(1.3rem,4vw,1.7rem)}
+.hidden{display:none}
 .tl{border-left:3px solid var(--accent);margin-left:12px;padding-left:24px}
 .tl div{margin-bottom:32px;position:relative;line-height:1.7}
 .tl div::before{content:"";position:absolute;left:-33px;top:6px;width:14px;height:14px;border-radius:50%;background:var(--accent2);border:3px solid var(--bg)}
@@ -89,11 +93,20 @@ button:hover{transform:scale(1.06)}
   </div>
 </section>
 
+<section style="text-align:center">
+  <h2 class="rv">Una última cosa…</h2>
+  <button id="open" onclick="openLetter()">💌 Abrir carta</button>
+  <div class="letter hidden" id="letter">
+    <img id="letterimg" alt="Nuestra foto" onclick="zoom(this.src,this.alt)">
+    <p>Gracias por ser mi mejor amigo, Joaco.</p>
+  </div>
+</section>
+
 <script>
 // ====== PERSONALIZA AQUÍ ======
 const NAME = "Joaco";
 const MESSAGE = "Hice esta página solo para ti, " + NAME + " ✨";
-const CAPTIONS = ["Recuerdo 1","Recuerdo 2","Recuerdo 3","Recuerdo 4","Recuerdo 5","Recuerdo 6","Recuerdo 7","Recuerdo 8"];
+const CAPTIONS = ["Primer cumpleaños","Día de la Familia","Quinto/Sexto Básico","Fuerzas especiales Ginyu pirata","Despedida de Cuarto Medio","Despedida del colegio","Gala"];
 // Para fotos fijas: reemplaza el placeholder por <img src="foto1.jpg"> en la función de abajo
 // ==============================
 document.getElementById("title").textContent = "¡Feliz cumpleaños, " + NAME + "!";
@@ -102,8 +115,9 @@ document.getElementById("title").textContent = "¡Feliz cumpleaños, " + NAME + 
 (function(){const el=document.getElementById("typed");let i=0;
  (function t(){el.textContent=MESSAGE.slice(0,i++);if(i<=MESSAGE.length)setTimeout(t,60)})()})();
 
-const RATIOS=[1.333, 0.562, 0.564, 0.915, 0.75, 1.333, 0.562, 0.562];
-const PHOTOS=["fotos/01.jpg","fotos/02.jpg","fotos/03.jpg","fotos/04.jpg","fotos/05.jpg","fotos/06.jpg","fotos/07.jpg","fotos/08.jpg"];
+const RATIOS=[0.562, 0.564, 0.915, 0.75, 1.333, 0.562, 0.562];
+const PHOTOS=["fotos/02.jpg","fotos/03.jpg","fotos/04.jpg","fotos/05.jpg","fotos/06.jpg","fotos/07.jpg","fotos/08.jpg"];
+const LETTER_PHOTO="fotos/01.jpg";
 const BOW='<svg class="bow" viewBox="0 0 60 40" aria-hidden="true"><path d="M30 28C6 38 2 8 22 10C29 11 30 20 30 28Z" fill="#fff3dd" stroke="#e6d2b0" stroke-width="1.5"/><path d="M30 28C54 38 58 8 38 10C31 11 30 20 30 28Z" fill="#fff3dd" stroke="#e6d2b0" stroke-width="1.5"/><path d="M27 30L18 39M33 30L42 39" stroke="#e6d2b0" stroke-width="4" stroke-linecap="round"/><circle cx="30" cy="27" r="5.5" fill="#fff8ec" stroke="#e6d2b0" stroke-width="1.5"/></svg>';
 // Galería
 const grid=document.getElementById("grid");
@@ -139,6 +153,10 @@ function loop(){running=true;cx.clearRect(0,0,cv.width,cv.height);
 function touchMe(){boom();document.getElementById("mem").classList.add("show")}
 function goMemories(){const s=document.getElementById("recuerdos");s.classList.add("show");setTimeout(()=>s.scrollIntoView({behavior:"smooth"}),60)}
 
+document.getElementById("letterimg").src=LETTER_PHOTO;
+function openLetter(){document.getElementById("open").classList.add("hidden");
+  const l=document.getElementById("letter");l.classList.remove("hidden");boom();
+  l.scrollIntoView({behavior:"smooth",block:"center"})}
 const lb=document.getElementById("lb"),lbimg=document.getElementById("lbimg");
 function zoom(src,alt){lbimg.src=src;lbimg.alt=alt;lbimg.classList.remove("z");lb.scrollTo(0,0);lb.classList.add("on");document.body.style.overflow="hidden"}
 function closeLb(e){if(e&&e.target!==lb&&!e.target.classList.contains("lbx"))return;lb.classList.remove("on");document.body.style.overflow=""}
